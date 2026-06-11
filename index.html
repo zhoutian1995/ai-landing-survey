@@ -284,15 +284,33 @@ document.getElementById('submitBtn').addEventListener('click', () => {
 
   data.submitTime = new Date().toISOString();
 
-  // Save to localStorage
-  const submissions = JSON.parse(localStorage.getItem('fde_survey') || '[]');
-  submissions.push(data);
-  localStorage.setItem('fde_survey', JSON.stringify(submissions));
+  // Submit to backend API
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = '提交中…';
+  btn.disabled = true;
 
-  // Show thank you
-  document.getElementById('formWrap').style.display = 'none';
-  document.getElementById('thankYou').style.display = 'block';
-  window.scrollTo(0, 0);
+  fetch('/api/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+  .then(r => r.json())
+  .then(res => {
+    // Also save to localStorage as backup
+    const submissions = JSON.parse(localStorage.getItem('fde_survey') || '[]');
+    submissions.push(data);
+    localStorage.setItem('fde_survey', JSON.stringify(submissions));
+
+    // Show thank you
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('thankYou').style.display = 'block';
+    window.scrollTo(0, 0);
+  })
+  .catch(err => {
+    alert('提交失败，请检查网络后重试。');
+    btn.textContent = '提交问卷';
+    btn.disabled = false;
+  });
 });
 </script>
 </body>
