@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 工具使用情况小调查</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #F6F2E8; color: #1D1D1B; line-height: 1.6; }
+.container { max-width: 600px; margin: 0 auto; padding: 20px 16px 40px; }
+.header { text-align: center; padding: 32px 0 24px; }
+.header h1 { font-size: 22px; font-weight: 800; }
+.header p { font-size: 14px; color: #68645C; margin-top: 10px; line-height: 1.7; }
+.question { background: #FFFAF0; border: 1.5px solid rgba(29,29,27,.2); border-radius: 10px; padding: 20px 18px; margin-bottom: 16px; }
+.question .q-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.question .q-hint { font-size: 12px; color: #68645C; margin-bottom: 14px; }
+.question .q-num { display: inline-block; background: #1F6B4B; color: #fff; font-size: 12px; font-weight: 700; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.options label { display: flex; align-items: flex-start; padding: 10px 12px; margin-bottom: 6px; border-radius: 8px; cursor: pointer; font-size: 14px; transition: background .15s; }
+.options label:hover { background: rgba(31,107,75,.06); }
+.options label.selected { background: rgba(31,107,75,.1); }
+.options input[type="radio"], .options input[type="checkbox"] { margin-right: 10px; margin-top: 3px; accent-color: #1F6B4B; flex-shrink: 0; }
+.other-input { width: 100%; margin-top: 6px; padding: 8px 12px; border: 1.5px solid rgba(29,29,27,.2); border-radius: 8px; font-size: 14px; background: #fff; outline: none; }
+.other-input:focus { border-color: #1F6B4B; }
+.text-input { width: 100%; padding: 10px 12px; border: 1.5px solid rgba(29,29,27,.2); border-radius: 8px; font-size: 14px; background: #fff; outline: none; line-height: 1.5; }
+.text-input:focus { border-color: #1F6B4B; }
+.submit-wrap { text-align: center; margin-top: 28px; }
+.submit-btn { background: #1F6B4B; color: #fff; border: none; font-size: 16px; font-weight: 700; padding: 14px 48px; border-radius: 10px; cursor: pointer; width: 100%; max-width: 300px; }
+.submit-btn:active { background: #175a3f; }
+.thank-you { display: none; text-align: center; padding: 60px 20px; }
+.thank-you h2 { font-size: 24px; margin-bottom: 12px; }
+.thank-you p { font-size: 15px; color: #68645C; line-height: 1.7; }
+.footer { text-align: center; margin-top: 32px; font-size: 12px; color: #999; }
+</style>
+</head>
+<body>
+<div class="container" id="formWrap">
+  <div class="header">
+    <h1>AI 工具使用情况小调查</h1>
+    <p>想了解一下你平时工作中最花时间的事情，以及AI工具能不能帮上忙。大概3分钟，谢谢！</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">1</span>你目前的工作状态是？</div>
+    <div class="q-hint">单选</div>
+    <div class="options" data-name="q1" data-type="radio">
+      <label><input type="radio" name="q1" value="个人自媒体/博主/自由职业"> 个人自媒体/博主/自由职业</label>
+      <label><input type="radio" name="q1" value="个人工作室/小团队（2-5人）"> 个人工作室/小团队（2-5人）</label>
+      <label><input type="radio" name="q1" value="小公司老板/负责人（5-20人）"> 小公司老板/负责人（5-20人）</label>
+      <label><input type="radio" name="q1" value="中小企业老板/负责人（20-200人）"> 中小企业老板/负责人（20-200人）</label>
+      <label><input type="radio" name="q1" value="公司员工"> 公司员工</label>
+      <label><input type="radio" name="q1" value="其他"> 其他</label>
+      <input type="text" class="other-input" data-for="q1-other" placeholder="请填写…" style="display:none">
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">2</span>你的行业或主要业务</div>
+    <div class="q-hint">比如服装批发、餐饮、电商运营、知识付费、设计、咨询……</div>
+    <input type="text" class="text-input" name="q2" placeholder="请填写你的行业或主要业务">
+  </div>
+
+  <!-- Q3 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">3</span>你现在做的产品或者项目是什么？</div>
+    <div class="q-hint">比如在卖什么、提供什么服务、在做哪个项目……简单描述就行</div>
+    <input type="text" class="text-input" name="q3" placeholder="请填写">
+  </div>
+
+  <!-- Q4 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">4</span>日常工作里，哪些事最占你的时间？</div>
+    <div class="q-hint">最多选4个</div>
+    <div class="options" data-name="q4" data-type="checkbox" data-max="4">
+      <label><input type="checkbox" name="q4" value="写文案/做内容"> 写文案/做内容（公众号、小红书、抖音等）</label>
+      <label><input type="checkbox" name="q4" value="回复客户消息"> 回复客户消息/处理重复咨询</label>
+      <label><input type="checkbox" name="q4" value="做表格/整理数据"> 做表格/整理数据/出报表</label>
+      <label><input type="checkbox" name="q4" value="跟进客户"> 跟进客户/管理销售线索</label>
+      <label><input type="checkbox" name="q4" value="拍视频/剪辑/做图"> 拍视频/剪辑/做图</label>
+      <label><input type="checkbox" name="q4" value="报价/算成本"> 报价/算成本/做预算</label>
+      <label><input type="checkbox" name="q4" value="招聘/培训/交接"> 招聘/培训新人/交接工作</label>
+      <label><input type="checkbox" name="q4" value="找资料/查信息"> 找资料/查信息/做研究</label>
+      <label><input type="checkbox" name="q4" value="其他"> 其他</label>
+      <input type="text" class="other-input" data-for="q4-other" placeholder="请填写…" style="display:none">
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">5</span>这些事情里面，哪一件你最想先解决？</div>
+    <div class="q-hint">只选1个</div>
+    <div class="options" data-name="q5" data-type="radio">
+      <label><input type="radio" name="q5" value="写文案/做内容"> 写文案/做内容</label>
+      <label><input type="radio" name="q5" value="回复客户消息"> 回复客户消息</label>
+      <label><input type="radio" name="q5" value="做表格/整理数据"> 做表格/整理数据</label>
+      <label><input type="radio" name="q5" value="跟进客户"> 跟进客户</label>
+      <label><input type="radio" name="q5" value="拍视频/剪辑/做图"> 拍视频/剪辑/做图</label>
+      <label><input type="radio" name="q5" value="报价/算成本"> 报价/算成本</label>
+      <label><input type="radio" name="q5" value="其他"> 其他</label>
+      <input type="text" class="other-input" data-for="q5-other" placeholder="请填写…" style="display:none">
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">6</span>你现在用AI工具吗？</div>
+    <div class="q-hint">单选</div>
+    <div class="options" data-name="q6" data-type="radio">
+      <label><input type="radio" name="q6" value="没用过"> 没用过</label>
+      <label><input type="radio" name="q6" value="偶尔用聊天工具"> 偶尔用ChatGPT、文心一言、Kimi这些聊天工具</label>
+      <label><input type="radio" name="q6" value="用过AI创作工具"> 用过AI写文案、做图、剪视频这类工具</label>
+      <label><input type="radio" name="q6" value="每天都用"> 已经把AI工具嵌入日常工作了，每天都用</label>
+      <label><input type="radio" name="q6" value="自己搭过"> 自己搭过AI相关的工具或系统</label>
+      <label><input type="radio" name="q6" value="其他"> 其他</label>
+      <input type="text" class="other-input" data-for="q6-other" placeholder="请填写…" style="display:none">
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">7</span>如果用过AI工具，主要用来干什么？</div>
+    <div class="q-hint">可多选，没用过跳过</div>
+    <div class="options" data-name="q7" data-type="checkbox">
+      <label><input type="checkbox" name="q7" value="写文案/起标题/改稿"> 写文案/起标题/改稿</label>
+      <label><input type="checkbox" name="q7" value="做图/生图/设计"> 做图/生图/设计</label>
+      <label><input type="checkbox" name="q7" value="回复客户/自动客服"> 回复客户/自动客服</label>
+      <label><input type="checkbox" name="q7" value="整理数据/做分析"> 整理数据/做分析</label>
+      <label><input type="checkbox" name="q7" value="翻译"> 翻译</label>
+      <label><input type="checkbox" name="q7" value="写代码/搭工具"> 写代码/搭工具</label>
+      <label><input type="checkbox" name="q7" value="学习/查资料"> 学习/查资料</label>
+      <label><input type="checkbox" name="q7" value="其他"> 其他</label>
+      <input type="text" class="other-input" data-for="q7-other" placeholder="请填写…" style="display:none">
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">8</span>用AI工具过程中，最大的卡点是什么？</div>
+    <div class="q-hint">最多选2个</div>
+    <div class="options" data-name="q8" data-type="checkbox" data-max="2">
+      <label><input type="checkbox" name="q8" value="不知道用哪个"> 不知道该用哪个工具，选择太多</label>
+      <label><input type="checkbox" name="q8" value="质量不行"> 生成的内容质量不行，还得自己大改</label>
+      <label><input type="checkbox" name="q8" value="不知道怎么用在业务里"> 不知道怎么用在自己的具体业务里</label>
+      <label><input type="checkbox" name="q8" value="没形成习惯"> 用了几天就不想用了，没形成习惯</label>
+      <label><input type="checkbox" name="q8" value="担心安全隐私"> 担心数据安全/隐私问题</label>
+      <label><input type="checkbox" name="q8" value="团队推不动"> 团队其他人不会用，推不动</label>
+      <label><input type="checkbox" name="q8" value="没啥卡点"> 感觉没啥卡点，用得还行</label>
+      <label><input type="checkbox" name="q8" value="其他"> 其他</label>
+      <input type="text" class="other-input" data-for="q8-other" placeholder="请填写…" style="display:none">
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">9</span>你的业务数据主要放在哪里？</div>
+    <div class="q-hint">可多选</div>
+    <div class="options" data-name="q9" data-type="checkbox">
+      <label><input type="checkbox" name="q9" value="微信聊天记录/微信群"> 微信聊天记录/微信群</label>
+      <label><input type="checkbox" name="q9" value="Excel/在线表格"> Excel/在线表格</label>
+      <label><input type="checkbox" name="q9" value="自己脑子里/本子上"> 自己脑子里/本子上</label>
+      <label><input type="checkbox" name="q9" value="短视频平台后台"> 抖音/小红书/快手等平台后台</label>
+      <label><input type="checkbox" name="q9" value="财务软件"> 财务软件（用友、金蝶等）</label>
+      <label><input type="checkbox" name="q9" value="CRM/ERP系统"> CRM/ERP系统</label>
+      <label><input type="checkbox" name="q9" value="其他"> 其他</label>
+      <input type="text" class="other-input" data-for="q9-other" placeholder="请填写…" style="display:none">
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">10</span>你的业务流程有没有写下来过？</div>
+    <div class="q-hint">单选</div>
+    <div class="options" data-name="q10" data-type="radio">
+      <label><input type="radio" name="q10" value="都在脑子里"> 完全没有，都在脑子里</label>
+      <label><input type="radio" name="q10" value="口头说过"> 有一些口头说过的流程</label>
+      <label><input type="radio" name="q10" value="写过简单SOP"> 写过简单的SOP/操作手册</label>
+      <label><input type="radio" name="q10" value="有完整文档"> 有完整的文档和培训材料</label>
+      <label><input type="radio" name="q10" value="其他"> 其他</label>
+      <input type="text" class="other-input" data-for="q10-other" placeholder="请填写…" style="display:none">
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">11</span>如果有人能帮你用AI解决上面的问题，你更倾向哪种方式？</div>
+    <div class="q-hint">单选</div>
+    <div class="options" data-name="q11" data-type="radio">
+      <label><input type="radio" name="q11" value="免费体验"> 先免费体验，看到效果再说</label>
+      <label><input type="radio" name="q11" value="几百块测试"> 付几百块做个小范围测试</label>
+      <label><input type="radio" name="q11" value="几千块改造"> 付几千块做一个完整的流程改造</label>
+      <label><input type="radio" name="q11" value="看效果定价"> 看效果定价，不设上限</label>
+      <label><input type="radio" name="q11" value="先了解"> 目前没打算花钱，先了解一下</label>
+      <label><input type="radio" name="q11" value="其他"> 其他</label>
+      <input type="text" class="other-input" data-for="q11-other" placeholder="请填写…" style="display:none">
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question">
+    <div class="q-title"><span class="q-num">12</span>留个微信号，后台看到后会联系你</div>
+    <div class="q-hint">选填</div>
+    <input type="text" class="text-input" name="q12" placeholder="请填写你的微信号">
+  </div>
+
+  <div class="submit-wrap">
+    <button class="submit-btn" id="submitBtn">提交问卷</button>
+  </div>
+
+  <div class="footer">WilleAi笔记 · AI 落地小调查</div>
+</div>
+
+<!-- Thank you page -->
+<div class="container thank-you" id="thankYou">
+  <h2>感谢你的参与！</h2>
+  <p>后台看到后会联系你。<br>关注公众号「WilleAi笔记」，了解更多AI落地实用内容。</p>
+</div>
+
+<script>
+// Show "其他" input when selected
+document.querySelectorAll('.options').forEach(group => {
+  const inputs = group.querySelectorAll('input[type="radio"], input[type="checkbox"]');
+  const otherInput = group.querySelector('.other-input');
+  if (!otherInput) return;
+
+  inputs.forEach(inp => {
+    inp.addEventListener('change', () => {
+      const name = inp.name;
+      const checked = group.querySelectorAll(`input[name="${name}"]:checked`);
+      const hasOther = Array.from(checked).some(c => c.value === '其他');
+      otherInput.style.display = hasOther ? 'block' : 'none';
+      if (!hasOther) otherInput.value = '';
+
+      group.querySelectorAll('label').forEach(l => l.classList.remove('selected'));
+      checked.forEach(c => c.closest('label').classList.add('selected'));
+    });
+  });
+});
+
+// Max selection limit for checkboxes
+document.querySelectorAll('.options[data-max]').forEach(group => {
+  const max = parseInt(group.dataset.max);
+  group.addEventListener('change', e => {
+    if (e.target.type !== 'checkbox') return;
+    const checked = group.querySelectorAll('input:checked');
+    if (checked.length > max) {
+      e.target.checked = false;
+      e.target.closest('label').classList.remove('selected');
+    }
+  });
+});
+
+// Submit
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const data = {};
+
+  // Radio groups
+  ['q1','q5','q6','q10','q11'].forEach(name => {
+    const sel = document.querySelector(`input[name="${name}"]:checked`);
+    if (sel) {
+      const val = sel.value;
+      const otherInput = sel.closest('.options').querySelector('.other-input');
+      data[name] = val === '其他' && otherInput && otherInput.value ? otherInput.value : val;
+    }
+  });
+
+  // Checkbox groups
+  ['q4','q7','q8','q9'].forEach(name => {
+    const checked = document.querySelectorAll(`input[name="${name}"]:checked`);
+    const vals = Array.from(checked).map(c => {
+      if (c.value === '其他') {
+        const otherInput = c.closest('.options').querySelector('.other-input');
+        return otherInput && otherInput.value ? '其他：' + otherInput.value : '其他';
+      }
+      return c.value;
+    });
+    data[name] = vals;
+  });
+
+  // Text inputs
+  data.q2 = document.querySelector('input[name="q2"]').value;
+  data.q3 = document.querySelector('input[name="q3"]').value;
+  data.q12 = document.querySelector('input[name="q12"]').value;
+
+  data.submitTime = new Date().toISOString();
+
+  // Save to localStorage
+  const submissions = JSON.parse(localStorage.getItem('fde_survey') || '[]');
+  submissions.push(data);
+  localStorage.setItem('fde_survey', JSON.stringify(submissions));
+
+  // Show thank you
+  document.getElementById('formWrap').style.display = 'none';
+  document.getElementById('thankYou').style.display = 'block';
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
